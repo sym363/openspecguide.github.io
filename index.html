@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenSpec 完整教學指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --bg-code: #F5F3EE;
+  --bg-table-header: #1B2E3D;
+  --bg-table-alt: #F8F7F4;
+  --text: #2C2C2A;
+  --text-muted: #6B6A66;
+  --text-light: #9A998F;
+  --accent: #1A6B52;
+  --accent-light: #E8F5EF;
+  --accent2: #C4873B;
+  --accent2-light: #FFF4E6;
+  --blue: #2B6CB0;
+  --blue-light: #EBF4FF;
+  --red: #C53030;
+  --red-light: #FFF5F5;
+  --purple: #6B46C1;
+  --purple-light: #F3EEFF;
+  --border: #E2E0D8;
+  --border-accent: #1A6B52;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0F2027 0%, #1A3A4A 40%, #1A6B52 100%);
+  color: white;
+  padding: 80px 0 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 0 24px; }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+.hero .sub { font-size: 22px; font-weight: 300; opacity: 0.85; margin-bottom: 24px; }
+.hero .tagline {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 24px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+.hero .meta { margin-top: 24px; font-size: 13px; opacity: 0.5; }
+
+/* Container */
+.container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+/* Section */
+.section { padding: 48px 0; }
+.section + .section { border-top: 1px solid var(--border); }
+.section-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+.section h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+.section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 28px 0 12px;
+}
+.section p { margin-bottom: 14px; color: #444; }
+
+/* Metric Row */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.metric-card .label { font-size: 12px; color: var(--text-light); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.metric-card .value { font-size: 22px; font-weight: 700; color: var(--accent); }
+
+/* Tables */
+.table-wrap {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin: 16px 0;
+  border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th {
+  background: var(--bg-table-header);
+  color: white;
+  font-weight: 500;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+tbody td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-table-alt); }
+tbody tr:hover { background: #F0EFE9; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-green { background: #D5F5E3; color: #1A6B52; }
+.badge-amber { background: #FDEBD0; color: #9A6200; }
+.badge-red { background: #FADBD8; color: #922B21; }
+.badge-blue { background: #D6EAF8; color: #1A5276; }
+.badge-purple { background: #E8DAEF; color: #6C3483; }
+.badge-gray { background: #EBEAE6; color: #5D5C58; }
+
+/* Code */
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  background: var(--bg-code);
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: #B5651D;
+}
+.code-block {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  background: #1E293B;
+  color: #E2E8F0;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  margin: 12px 0;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+.code-block .cmd { color: #7DD3FC; }
+.code-block .flag { color: #FDE68A; }
+.code-block .cmt { color: #64748B; }
+
+/* Callout */
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-light);
+  padding: 14px 18px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 16px 0;
+  font-size: 14px;
+  color: #2D5F4A;
+}
+.callout-amber { border-left-color: var(--accent2); background: var(--accent2-light); color: #7A5A1F; }
+.callout-red { border-left-color: var(--red); background: var(--red-light); color: #922B21; }
+.callout strong { font-weight: 600; }
+
+/* Steps */
+.steps { margin: 16px 0; }
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.step-num {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.step-body h4 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.step-body p { font-size: 14px; color: var(--text-muted); margin: 0; }
+
+/* Directory Tree */
+.tree-box {
+  background: #1E293B;
+  color: #CBD5E1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  margin: 16px 0;
+  line-height: 1.9;
+}
+.tree-box .hl-blue { color: #7DD3FC; font-weight: 600; }
+.tree-box .hl-green { color: #86EFAC; font-weight: 600; }
+.tree-box .hl-amber { color: #FDE68A; font-weight: 600; }
+.tree-box .hl-gray { color: #94A3B8; }
+.tree-box .cmt { color: #64748B; font-style: italic; }
+
+/* Flow Diagram */
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 20px 0;
+}
+.flow-node {
+  width: 100%;
+  max-width: 480px;
+  padding: 14px 20px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  border: 1px solid;
+  position: relative;
+}
+.flow-arrow {
+  width: 2px;
+  height: 24px;
+  background: var(--border);
+  position: relative;
+}
+.flow-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--border);
+}
+.fn-teal { background: #E8F5EF; border-color: #1A6B52; color: #1A6B52; }
+.fn-blue { background: #EBF4FF; border-color: #2B6CB0; color: #2B6CB0; }
+.fn-purple { background: #F3EEFF; border-color: #6B46C1; color: #6B46C1; }
+.fn-coral { background: #FFF0EB; border-color: #C53030; color: #C53030; }
+.fn-gray { background: #F4F3F0; border-color: #888; color: #666; }
+.flow-node .cmd { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; }
+.flow-node .desc { font-weight: 400; font-size: 13px; opacity: 0.8; margin-top: 2px; }
+.flow-label {
+  font-size: 11px;
+  color: var(--text-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 4px 0;
+}
+
+/* Task Progress */
+.task-progress {
+  background: #1E293B;
+  color: #E2E8F0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  margin: 16px 0;
+  line-height: 2;
+}
+.task-done { color: #86EFAC; }
+.task-current { color: #7DD3FC; font-weight: 600; }
+.task-pending { color: #64748B; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 0; }
+.tab-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-btn:hover { color: var(--text); }
+.tab-panel { display: none; padding-top: 16px; }
+.tab-panel.active { display: block; }
+
+/* Two Column */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+.col-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.col-card.highlight { border-top: 3px solid var(--accent); }
+.col-card.highlight2 { border-top: 3px solid var(--accent2); }
+.col-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.col-card .tag { font-size: 11px; display: inline-block; padding: 2px 8px; border-radius: 100px; font-weight: 600; margin-bottom: 8px; }
+.col-card p.sub { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+.col-card .mini-step { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 5px; color: var(--text-muted); }
+.col-card .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot-green { background: #27AE60; }
+.dot-gray { background: #CCC; }
+.col-card .arrow-txt { text-align: center; font-size: 11px; color: #BBB; margin: 2px 0; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 32px 0;
+  font-size: 12px;
+  color: var(--text-light);
+  border-top: 1px solid var(--border);
+}
+
+/* Value cards */
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.value-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.value-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--accent); }
+.value-card p { font-size: 13px; color: var(--text-muted); margin: 0; }
+
+@media (max-width: 700px) {
+  .hero h1 { font-size: 36px; }
+  .metrics, .two-col, .value-grid { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: wrap; }
+}
+
+/* Animations */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.section { animation: fadeUp 0.5s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>OpenSpec</h1>
+    <div class="sub">完整教學指南</div>
+    <div class="tagline">Spec-Driven Development — 先談好規格，再動手寫 Code</div>
+    <div class="meta">整理自高見龍、Eric Wu、Scott Hsiao、Josh 等作者之技術文章 · 2026</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- 1. What is OpenSpec -->
+<div class="section">
+  <div class="section-num">Chapter 01</div>
+  <h2>OpenSpec 是什麼？</h2>
+  <p>OpenSpec 是一個輕量級的 SDD（Spec-Driven Development）工具，核心理念是：<strong>先談好規格，再動手寫 code</strong>，讓開發者與 AI 對「什麼叫做完成」有共同認知。</p>
+
+  <div class="metrics">
+    <div class="metric-card"><div class="label">核心理念</div><div class="value">先寫規格</div></div>
+    <div class="metric-card"><div class="label">產出格式</div><div class="value">Markdown</div></div>
+    <div class="metric-card"><div class="label">設計取向</div><div class="value">Brownfield</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:28%">特性</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SDD 工具</strong></td><td>規格驅動開發 — 先寫規格再寫程式，AI 不再通靈亂做</td></tr>
+        <tr><td><strong>零外部依賴</strong></td><td>不需要 API key、不需要雲端服務，所有產出都是本地 Markdown 檔案</td></tr>
+        <tr><td><strong>廣泛支援</strong></td><td>Claude Code、Cursor、GitHub Copilot、Gemini CLI、OpenAI Codex 等主流工具</td></tr>
+        <tr><td><strong>適用場景</strong></td><td>專為既有專案（1→N）設計，也適用全新專案（0→1），漸進式導入成本極低</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>SDD 工具比較</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>工具</th><th>適用場景</th><th>複雜度</th><th>特色</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-purple">BMAD</span></td><td>大公司 / 大團隊</td><td><span class="badge badge-red">高</span></td><td>詳盡流程與角色分工，企業級協作</td></tr>
+        <tr><td><span class="badge badge-blue">Spec Kit</span></td><td>全新專案 (0→1)</td><td><span class="badge badge-amber">中</span></td><td>GitHub 官方推出，文件結構完整但較冗長</td></tr>
+        <tr><td><span class="badge badge-green">OpenSpec</span></td><td>既有專案 (1→N)</td><td><span class="badge badge-green">低</span></td><td>輕量快速，三招搞定：proposal → apply → archive</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 2. Install -->
+<div class="section">
+  <div class="section-num">Chapter 02</div>
+  <h2>安裝與初始化</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>安裝 OpenSpec（需 Node.js 20.19+）</h4>
+        <p><code>npm install -g @fission-ai/openspec@latest</code></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>在專案目錄初始化</h4>
+        <p><code>cd your-project && openspec init</code> → 選擇使用的 AI 工具</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>填寫專案資訊（貼給 AI 即可）</h4>
+        <p><code>Please read openspec/config.yaml and help me fill it out</code></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>將 openspec/ 目錄加入版控 (Git)</h4>
+        <p>保留歷史紀錄、支援多人協作</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>目錄結構</h3>
+  <div class="tree-box">
+    <span class="hl-blue">openspec/</span><br>
+    ├── <span class="hl-blue">config.yaml</span> <span class="cmt">← 專案設定（tech stack、慣例）</span><br>
+    ├── <span class="hl-green">specs/</span> <span class="cmt">← 系統真相（已上線的功能規格）</span><br>
+    │&nbsp;&nbsp; ├── auth/<br>
+    │&nbsp;&nbsp; │&nbsp;&nbsp; └── spec.md<br>
+    │&nbsp;&nbsp; └── products/<br>
+    │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └── spec.md<br>
+    └── <span class="hl-amber">changes/</span> <span class="cmt">← 進行中的變更提案</span><br>
+    &nbsp;&nbsp;&nbsp; ├── add-search/<br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; ├── proposal.md<br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; ├── tasks.md<br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; ├── design.md <span class="hl-gray">(選用)</span><br>
+    &nbsp;&nbsp;&nbsp; │&nbsp;&nbsp; └── specs/<br>
+    &nbsp;&nbsp;&nbsp; └── <span class="hl-amber">archive/</span> <span class="cmt">← 已完成的歷史紀錄</span>
+  </div>
+
+  <div class="callout">
+    <strong>specs/</strong> = 系統目前的真相來源（已部署）<br>
+    <strong>changes/</strong> = 正在進行的變更提案（尚未合併）<br>
+    <strong>archive/</strong> = 完成歸檔的歷史紀錄（含日期前綴）
+  </div>
+</div>
+
+<!-- 3. Workflow -->
+<div class="section">
+  <div class="section-num">Chapter 03</div>
+  <h2>核心工作流程（OPSX 指令）</h2>
+  <p>OpenSpec v1.0 採用靈活的 action-based 工作流程，不再是線性鎖死的三階段。</p>
+
+  <h3>整體流程圖</h3>
+  <div class="flow">
+    <div class="flow-node fn-gray"><span class="desc">想到新功能 / 需求</span></div>
+    <div class="flow-arrow"></div>
+    <div class="flow-label">Stage 0</div>
+    <div class="flow-node fn-teal"><span class="cmd">/opsx:explore</span><div class="desc">AI 反覆提問釐清需求細節</div></div>
+    <div class="flow-arrow"></div>
+    <div class="flow-label">Stage 1 — 規劃</div>
+    <div class="flow-node fn-blue"><span class="cmd">/opsx:new → /opsx:ff</span><div class="desc">建立變更 → 生成規劃 artifact</div></div>
+    <div class="flow-arrow"></div>
+    <div class="flow-label">Stage 2 — 實作</div>
+    <div class="flow-node fn-purple"><span class="cmd">/opsx:apply → /opsx:verify</span><div class="desc">依規格實作 → 驗證符合</div></div>
+    <div class="flow-arrow"></div>
+    <div class="flow-label">Stage 3 — 歸檔</div>
+    <div class="flow-node fn-coral"><span class="cmd">/opsx:archive</span><div class="desc">歸檔完成，specs/ 更新為最新狀態</div></div>
+  </div>
+
+  <!-- Tabs for each stage -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('s1',this)">Stage 1：規劃</button>
+    <button class="tab-btn" onclick="showTab('s2',this)">Stage 2：實作</button>
+    <button class="tab-btn" onclick="showTab('s3',this)">Stage 3：歸檔</button>
+  </div>
+
+  <div id="s1" class="tab-panel active">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32%">指令</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>/opsx:explore</code></td><td>自由發想，AI 會反覆提問釐清細節直到雙方有共識</td></tr>
+          <tr><td><code>/opsx:new &lt;name&gt;</code></td><td>建立新的變更資料夾，如 <code>/opsx:new add-search</code></td></tr>
+          <tr><td><code>/opsx:continue</code></td><td>逐步建立 artifact（proposal → specs → design → tasks），可一一 review</td></tr>
+          <tr><td><code>/opsx:ff</code></td><td>快轉（fast-forward）— 一次生成所有規劃 artifact</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>continue vs ff：</strong>continue 適合需求不確定時逐步 review；ff 適合需求明確時快速產出。兩者產出結果完全相同。</div>
+
+    <p style="margin-top:12px">AI 會在 <code>openspec/changes/</code> 產出四個核心檔案：</p>
+    <div class="metrics">
+      <div class="metric-card"><div class="label">proposal.md</div><div class="value" style="font-size:15px">Why / What / Impact</div></div>
+      <div class="metric-card"><div class="label">specs/</div><div class="value" style="font-size:15px">Delta 格式規格差異</div></div>
+      <div class="metric-card"><div class="label">tasks.md</div><div class="value" style="font-size:15px">Checkbox 待辦清單</div></div>
+    </div>
+  </div>
+
+  <div id="s2" class="tab-panel">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32%">指令</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>/opsx:apply</code></td><td>AI 讀取 tasks.md，逐步實作並打勾，完成一項勾一項</td></tr>
+          <tr><td><code>/opsx:verify</code></td><td>驗證實作是否符合 specs/ 中定義的所有 Scenario</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>tasks.md 進度即時更新</h3>
+    <div class="task-progress">
+      <span class="task-done">- [x] 建立 favorites 資料表 migration</span><br>
+      <span class="task-done">- [x] 建立 Favorite model 及關聯</span><br>
+      <span class="task-done">- [x] 實作 POST /api/favorites（新增收藏）</span><br>
+      <span class="task-current">- [ ] 實作 DELETE /api/favorites/:id（移除收藏）  ← AI 正在做</span><br>
+      <span class="task-pending">- [ ] 實作 GET /api/users/:id/favorites（收藏清單）</span><br>
+      <span class="task-pending">- [ ] 撰寫測試</span>
+    </div>
+    <div class="callout">實作過程中發現規格有問題？直接修改 artifact 再繼續即可，不需要「回到上一個階段」。</div>
+  </div>
+
+  <div id="s3" class="tab-panel">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32%">指令</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>/opsx:archive</code></td><td>歸檔變更，將 Delta 合併回 specs/ 並移至 archive/</td></tr>
+          <tr><td><code>/opsx:sync</code></td><td>預覽規格合併結果（不實際執行）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>歸檔做兩件事：</p>
+    <div class="two-col">
+      <div class="col-card highlight">
+        <h4>動作 1：搬移並加日期前綴</h4>
+        <p class="sub"><code>changes/add-favorites/</code><br>→ <code>archive/2026-04-10-add-favorites/</code></p>
+      </div>
+      <div class="col-card highlight">
+        <h4>動作 2：合併 Delta 回 specs/</h4>
+        <p class="sub">ADDED / MODIFIED / REMOVED 的差異合併回系統真相</p>
+      </div>
+    </div>
+    <div class="callout">歸檔後 <strong>specs/</strong> 永遠反映系統「目前應有的行為」，<strong>archive/</strong> 保留完整變更歷史。</div>
+  </div>
+</div>
+
+<!-- 4. ff vs continue -->
+<div class="section">
+  <div class="section-num">Chapter 04</div>
+  <h2>ff vs continue 深入比較</h2>
+
+  <div class="two-col">
+    <div class="col-card highlight">
+      <span class="tag" style="background:#D6EAF8;color:#1A5276">快速模式</span>
+      <h4><code>/opsx:ff</code></h4>
+      <p class="sub">Fast-forward — 一次全部生成</p>
+      <div class="mini-step"><div class="dot dot-green"></div> proposal.md</div>
+      <div class="arrow-txt">↓ 自動</div>
+      <div class="mini-step"><div class="dot dot-green"></div> specs/ (Delta)</div>
+      <div class="arrow-txt">↓ 自動</div>
+      <div class="mini-step"><div class="dot dot-green"></div> design.md</div>
+      <div class="arrow-txt">↓ 自動</div>
+      <div class="mini-step"><div class="dot dot-green"></div> tasks.md</div>
+      <p class="sub" style="margin-top:8px">全部一口氣產出，結束後再統一 review</p>
+    </div>
+    <div class="col-card highlight2">
+      <span class="tag" style="background:#FDEBD0;color:#9A6200">逐步模式</span>
+      <h4><code>/opsx:continue</code></h4>
+      <p class="sub">一次建一個 artifact，逐步推進</p>
+      <div class="mini-step"><div class="dot dot-green"></div> proposal.md → <strong>你 review</strong></div>
+      <div class="arrow-txt">↓ 再呼叫一次</div>
+      <div class="mini-step"><div class="dot dot-green"></div> specs/ → <strong>你 review</strong></div>
+      <div class="arrow-txt">↓ 再呼叫一次</div>
+      <div class="mini-step"><div class="dot dot-gray"></div> design.md → <strong>你 review</strong></div>
+      <div class="arrow-txt">↓ 再呼叫一次</div>
+      <div class="mini-step"><div class="dot dot-gray"></div> tasks.md → <strong>你 review</strong></div>
+      <p class="sub" style="margin-top:8px">每一步都停下來讓你確認再繼續</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>指令</th><th>適用情境</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr><td><code>ff</code></td><td>需求已經很明確 / 小功能</td><td>前面做過 explore 或需求單純，一次產出最有效率</td></tr>
+        <tr><td><code>continue</code></td><td>需求有不確定性 / 複雜變更</td><td>影響範圍大，每步都值得仔細檢視</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 5. spec.md -->
+<div class="section">
+  <div class="section-num">Chapter 05</div>
+  <h2>spec.md 規格檔案格式</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:32%">格式規則</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Requirement 標題</strong></td><td>使用 <code>### Requirement: 名稱</code>，每個至少要有一個 Scenario</td></tr>
+        <tr><td><strong>Scenario 標題</strong></td><td>必須使用 <code>#### Scenario: 名稱</code>，不是 <code>###</code> 或 bullet point</td></tr>
+        <tr><td><strong>需求描述關鍵字</strong></td><td>使用 <code>SHALL</code> 或 <code>MUST</code> 表達必要性（源自 RFC 2119）</td></tr>
+        <tr><td><strong>Scenario 內容</strong></td><td>使用 <code>- WHEN</code> / <code>- THEN</code> / <code>- AND</code> 描述條件與結果</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>範例</h3>
+  <div class="code-block">
+<span class="cmd">### Requirement: User Login</span>
+
+使用者 <span class="flag">SHALL</span> 能夠使用 Email 和密碼登入系統。
+
+<span class="cmd">#### Scenario: 登入成功</span>
+- <span class="flag">WHEN</span> 使用者輸入正確的 Email 和密碼
+- <span class="flag">THEN</span> 系統回傳 JWT token
+- <span class="flag">AND</span> 記錄登入時間
+
+<span class="cmd">#### Scenario: 密碼錯誤</span>
+- <span class="flag">WHEN</span> 使用者輸入錯誤的密碼
+- <span class="flag">THEN</span> 系統回傳 401 錯誤
+- <span class="flag">AND</span> 增加失敗次數記錄
+  </div>
+
+  <h3>Delta 格式（變更提案用）</h3>
+  <p>變更提案的 specs/ 不寫完整規格，而是寫「跟現有規格相比，這次要改什麼」：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>標記</th><th>操作</th><th>注意事項</th></tr></thead>
+      <tbody>
+        <tr><td><code>## ADDED</code></td><td><span class="badge badge-green">新增</span></td><td>寫入完整的新需求內容及所有 Scenario</td></tr>
+        <tr><td><code>## MODIFIED</code></td><td><span class="badge badge-amber">修改</span></td><td>必須放「修改後的完整內容」，不能只寫差異部分</td></tr>
+        <tr><td><code>## REMOVED</code></td><td><span class="badge badge-red">移除</span></td><td>須附 Reason（原因）與 Migration（替代方案）</td></tr>
+        <tr><td><code>## RENAMED</code></td><td><span class="badge badge-blue">更名</span></td><td>重新命名需求</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout-red callout"><strong>MODIFIED 特別重要！</strong>歸檔時會用提供的內容「整個取代」原本的需求。如果只寫差異，原本的內容會消失！</div>
+</div>
+
+<!-- 6. When not to use -->
+<div class="section">
+  <div class="section-num">Chapter 06</div>
+  <h2>什麼時候不需要建提案？</h2>
+  <p>判斷原則：這次改動會不會讓系統行為跟 <code>specs/</code> 裡定義的不一樣？</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:30%">情況</th><th style="width:16%">需要提案？</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>修 Bug</td><td><span class="badge badge-green">不需要</span></td><td>讓程式符合規格，不是改變規格</td></tr>
+        <tr><td>修錯字 / 改註解</td><td><span class="badge badge-green">不需要</span></td><td>不影響系統行為</td></tr>
+        <tr><td>更新套件（非破壞性）</td><td><span class="badge badge-green">不需要</span></td><td>不是 breaking change</td></tr>
+        <tr><td>調整設定</td><td><span class="badge badge-green">不需要</span></td><td>不改變系統行為規格</td></tr>
+        <tr><td>補寫測試</td><td><span class="badge badge-green">不需要</span></td><td>驗證現有規格，不是改規格</td></tr>
+        <tr><td>新增功能</td><td><span class="badge badge-red">需要</span></td><td>系統行為將與 specs/ 不一致</td></tr>
+        <tr><td>破壞性變更</td><td><span class="badge badge-red">需要</span></td><td>改變既有系統行為</td></tr>
+        <tr><td>架構調整</td><td><span class="badge badge-red">需要</span></td><td>影響範圍大，需記錄決策脈絡</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 7. CLI Commands -->
+<div class="section">
+  <div class="section-num">Chapter 07</div>
+  <h2>常用 CLI 指令一覽</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:42%">指令</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td><code>openspec init</code></td><td>初始化專案，設定 AI 工具</td></tr>
+        <tr><td><code>openspec list</code></td><td>列出進行中的變更（加 <code>--specs</code> 列出現有規格）</td></tr>
+        <tr><td><code>openspec show &lt;name&gt;</code></td><td>顯示變更或規格詳情（加 <code>--json</code> 輸出 JSON）</td></tr>
+        <tr><td><code>openspec validate &lt;name&gt; --strict</code></td><td>驗證格式（Scenario、SHALL 關鍵字、Delta 格式）</td></tr>
+        <tr><td><code>openspec archive &lt;name&gt;</code></td><td>歸檔變更（加 <code>--yes</code> 跳過確認）</td></tr>
+        <tr><td><code>openspec view</code></td><td>互動式 Dashboard，瀏覽所有 specs 與 changes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 8. Example -->
+<div class="section">
+  <div class="section-num">Chapter 08</div>
+  <h2>實戰範例：新增商品收藏功能</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4><span class="badge badge-blue">explore</span> 需求探索</h4>
+        <p><code>/opsx:explore</code> → AI 反覆提問釐清細節（收藏上限？重複行為？）</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4><span class="badge badge-blue">new</span> 建立變更</h4>
+        <p><code>/opsx:new add-favorites</code> → 建立 <code>openspec/changes/add-favorites/</code></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4><span class="badge badge-blue">ff</span> 快速生成規劃文件</h4>
+        <p><code>/opsx:ff</code> → 生成 proposal.md、specs/、design.md、tasks.md</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4><span class="badge badge-amber">review</span> 檢視並調整</h4>
+        <p>跟 AI 討論：「收藏要有上限 100 個」→ AI 更新 spec 新增 Scenario</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4><span class="badge badge-green">apply</span> 依規格實作</h4>
+        <p><code>/opsx:apply</code> → AI 照 tasks.md 逐步實作，完成一項勾一項</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4><span class="badge badge-green">verify</span> 驗證實作</h4>
+        <p><code>/opsx:verify</code> → 確認程式碼符合所有 Scenario 定義</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <h4><span class="badge badge-purple">archive</span> 歸檔完成</h4>
+        <p><code>/opsx:archive</code> → specs/ 更新為最新狀態，歷史保存在 archive/</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. design.md -->
+<div class="section">
+  <div class="section-num">Chapter 09</div>
+  <h2>design.md 使用時機</h2>
+  <p>design.md 是選用的檔案，用來記錄技術決策。以下場景建議使用：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:35%">場景</th><th>design.md 的作用</th></tr></thead>
+      <tbody>
+        <tr><td>跨系統 / 跨模組變更</td><td>說明模組間如何互動</td></tr>
+        <tr><td>引入新的外部依賴</td><td>記錄為何選擇它、替代方案有哪些</td></tr>
+        <tr><td>安全性 / 效能考量</td><td>記錄策略與取捨 (trade-offs)</td></tr>
+        <tr><td>需要 Migration</td><td>說明資料遷移計畫與部署步驟</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout-amber callout">簡單的變更不需要建立 design.md，OpenSpec 不會強制要求這個檔案存在。</div>
+</div>
+
+<!-- 10. Value -->
+<div class="section">
+  <div class="section-num">Chapter 10</div>
+  <h2>核心價值總結</h2>
+
+  <div class="value-grid">
+    <div class="value-card">
+      <h4>規格先行</h4>
+      <p>AI 不再通靈亂做，有明確標準驗收產出</p>
+    </div>
+    <div class="value-card" style="border-left-color:var(--accent2)">
+      <h4 style="color:var(--accent2)">驗收標準</h4>
+      <p>每個 Requirement 都有 Scenario，知道何時算「完成」</p>
+    </div>
+    <div class="value-card" style="border-left-color:var(--blue)">
+      <h4 style="color:var(--blue)">歷史追溯</h4>
+      <p>每次變更保留在 archive/，知道為何這樣設計</p>
+    </div>
+    <div class="value-card" style="border-left-color:var(--purple)">
+      <h4 style="color:var(--purple)">多人協作</h4>
+      <p>不同提案在不同目錄，specs 不重疊就不會踩到</p>
+    </div>
+    <div class="value-card" style="border-left-color:var(--red)">
+      <h4 style="color:var(--red)">可重來性</h4>
+      <p>AI 做歪了可以回到修改前狀態，換另一個 Agent 來做</p>
+    </div>
+    <div class="value-card" style="border-left-color:#888">
+      <h4 style="color:#666">低導入成本</h4>
+      <p>裝 npm、跑 init、填 config，就能開始使用</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- container -->
+
+<div class="footer">
+  OpenSpec 完整教學指南 · 整理自高見龍、Eric Wu、Scott Hsiao、Josh 等作者之技術文章 · 2026
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
